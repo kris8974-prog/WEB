@@ -1,0 +1,30 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "VOMEDA architectural landing page and local quality checks",
+  "main": "app.js",
+  "scripts": {
+    "start": "py -m http.server 5173 --bind 127.0.0.1",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "images": "node scripts/optimize-images.cjs",
+    "audit": "node scripts/audit.cjs",
+    "build:gallery": "py scripts/build_gallery.py",
+    "build:languages": "npm run build:gallery && py scripts/build-english.py",
+    "build": "npm run build:languages",
+    "test:build": "py -m unittest discover -s tests -p test_gallery_build.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^26.6.6"
+  },
+  "dependencies": {
+    "sharp": "^0.35.5"
+  },
+  "private": true
+}
